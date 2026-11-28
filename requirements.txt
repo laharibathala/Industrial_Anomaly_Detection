@@ -6,4 +6,8 @@ fastapi
 uvicorn
 streamlit
 requests
+<<<<<<< HEAD
 plotly
+=======
+plotly
+>>>>>>> 99222de (Update Industrial Anomaly Detection application)

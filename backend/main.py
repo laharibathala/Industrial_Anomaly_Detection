@@ -1,5 +1,4 @@
-
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from backend.predict import predict_anomaly
 
 app = FastAPI(
@@ -13,7 +12,6 @@ def home():
     return {
         "message": "Industrial Anomaly Detection API is running successfully!"
     }
-
 @app.post("/predict")
 def predict(sensor_data: dict):
     try:
@@ -27,11 +25,17 @@ def predict(sensor_data: dict):
 
         for feature in required_features:
             if feature not in sensor_data:
-                return {"error": f"Missing feature: {feature}"}
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"Missing feature: {feature}"
+                )
 
         result = predict_anomaly(sensor_data)
 
         return result
 
+    except HTTPException:
+        raise
+
     except (ValueError, TypeError) as error:
-        return {"error": str(error)}
+        raise HTTPException(status_code=400, detail=str(error))

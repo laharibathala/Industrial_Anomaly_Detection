@@ -13,8 +13,7 @@ st.set_page_config(
     page_icon="🏭",
     layout="wide"
 )
-
-API_URL = "http://127.0.0.1:8000/predict"
+API_URL = "https://industrial-anomaly-detection-3g6b.onrender.com/predict"
 
 if "history" not in st.session_state:
     st.session_state.history = []
@@ -412,7 +411,7 @@ elif page == "Machine Prediction":
                 st.error(f"API Error: {response.text}")
 
         except requests.exceptions.ConnectionError:
-            st.error("Backend API is not running. Start FastAPI in another terminal.")
+            st.error("Unable to connect to the deployed backend. Please check the API URL or Render service status.")
 
         except requests.exceptions.RequestException as e:
             st.error(f"Request failed: {e}")
