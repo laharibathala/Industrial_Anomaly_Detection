@@ -1,13 +1,10 @@
+streamlit
 pandas
 numpy
 scikit-learn
+scipy
+plotly
+requests
 joblib
 fastapi
 uvicorn
-streamlit
-requests
-<<<<<<< HEAD
-plotly
-=======
-plotly
->>>>>>> 99222de (Update Industrial Anomaly Detection application)
