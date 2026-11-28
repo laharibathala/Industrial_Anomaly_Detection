@@ -8,6 +8,7 @@ AI-powered predictive maintenance and real-time machine health monitoring using 
 
 ## 🤖 Machine Learning Model
 - One-Class SVM
+- Isolation Forest
 
 ## 🛠️ Technologies Used
 - Python
